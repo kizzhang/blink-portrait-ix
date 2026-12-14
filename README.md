@@ -4,7 +4,7 @@ A 12-second study of a digital eye, rendered in Blender Cycles.
 
 [![A brown eye blinks, revealing the sculpt, a golden surface grid and a close-up of the iris. The camera pulls back to both eyes.](media/BLINK_preview.webp)](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4)
 
-[Download with sound](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4) · [Text-free film](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_clean.mp4) · [Full-resolution cover](media/BLINK_cover.jpg)
+[Download with sound](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4) · [Text-free film](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_clean.mp4) · [Full-resolution cover](media/BLINK_cover.jpg) · [Full project / 完整工程](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0)
 
 One blink takes us from the finished portrait to the clay sculpt. A gold grid follows the eyelid, then the camera moves into a separately modeled field of iris fibers. A second blink brings us back to the portrait.
 
@@ -24,6 +24,24 @@ The preview above is silent. Both films include the original score and sound des
 [带英文署名的发布版](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4) · [无字版](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_clean.mp4) · [封面](media/BLINK_cover.jpg)
 
 Blender 4.5 LTS · Cycles · 288 frames · H.264 · 16:9
+
+## Download the project / 获取工程
+
+From a clone or an unpacked [main branch ZIP](https://github.com/kizzhang/blink-portrait-ix/archive/refs/heads/main.zip), run the following command with Python 3.10 or later.
+
+```sh
+python get_project.py
+```
+
+The [downloader](get_project.py) checks the [SHA-256 manifest](SHA256SUMS) and restores both scenes, the 288 final frames, audio stems, scripts and both films into a new `BLINK` directory. The download is about 1.23 GB. Allow 2.5 GB including the cache. For re-editing without the large portrait model, use `python get_project.py --edit-only`.
+
+用 Python 3.10 或更高版本，在解压后的[主分支](https://github.com/kizzhang/blink-portrait-ix/archive/refs/heads/main.zip)目录执行上面的命令。完整下载约 1.23 GB，含缓存建议预留 2.5 GB。只想重剪时，运行 `python get_project.py --edit-only` 可跳过人物模型和成片。也可以[手动下载](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0)，将以下 10 个 ZIP 解压到同一个目录。成片可单独下载到 `Retinol-X/delivery`。
+
+| Archive | Contents |
+| --- | --- |
+| [BLINK_Project.zip](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_Project.zip) | 虹膜微距场景、配乐分轨、脚本及剪辑清单 · Iris, audio and edit |
+| [BLINK_Portrait.zip](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_Portrait.zip) | 第九版人物模型和打包贴图 · Portrait IX with packed textures |
+| [Frame archives 01–08](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0) | 每包 36 帧无损 PNG · 288 frames in eight ZIPs |
 
 ## Rebuild the film
 

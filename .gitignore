@@ -3,3 +3,7 @@ media/*.mp4
 *.zip.*
 .DS_Store
 Thumbs.db
+.downloads/
+BLINK/
+**/__pycache__/
+*.blend1

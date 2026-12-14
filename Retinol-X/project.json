@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "brief": {
+    "product_name": "BLINK / Portrait IX",
+    "core_idea": "借一次眨眼揭开拟真皮肤下的三维模型，从虹膜微距拉回完整双眼。",
+    "duration_s": 12,
+    "aspect_ratio": "16:9",
+    "exact_copy": [
+      "Made in Blender.",
+      "PORTRAIT   IX"
+    ],
+    "facts": [
+      {
+        "value": "画面主体是第九版三维眼部模型。",
+        "evidence": "../Retinol-CG9/Portrait_IX.blend"
+      }
+    ],
+    "assumptions": [
+      "X 横向时间线，12 秒，无旁白，英文署名。"
+    ],
+    "unknowns": [
+      "未指定账号、署名和发布时间。"
+    ]
+  },
+  "budget": {
+    "unit": "External service fees in USD",
+    "cap": 0,
+    "authorized": true
+  },
+  "assets": [
+    {
+      "id": "portrait",
+      "kind": "blend",
+      "role": "identity",
+      "source": "Portrait IX project",
+      "local_path": "../Retinol-CG9/Portrait_IX.blend"
+    },
+    {
+      "id": "hero",
+      "kind": "sequence",
+      "role": "closing",
+      "source": "Portrait IX optical renders from 59 to 130",
+      "local_path": "../Retinol-CG9/optics/cg_0059.png"
+    },
+    {
+      "id": "score",
+      "kind": "audio",
+      "role": "score",
+      "source": "Original score",
+      "local_path": "audio/mix.wav"
+    },
+    {
+      "id": "fibres",
+      "kind": "blend",
+      "role": "macro",
+      "source": "Sculpted fibre study",
+      "local_path": "edit/Stroma.blend"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "purpose": "让观众看清眼神和皮肤",
+      "opening_state": "正视镜头",
+      "ending_state": "眼睑闭合"
+    },
+    {
+      "id": "s2",
+      "purpose": "用眨眼切到雕塑造型",
+      "opening_state": "眼睑闭合",
+      "ending_state": "灰模转入金色曲面"
+    },
+    {
+      "id": "s3",
+      "purpose": "让金色网格显示空间结构",
+      "opening_state": "灰模转入金色曲面",
+      "ending_state": "网格瞳孔占据中心"
+    },
+    {
+      "id": "s4",
+      "purpose": "放大虹膜的纤维纹理",
+      "opening_state": "网格瞳孔占据中心",
+      "ending_state": "虹膜纤维填满画面"
+    },
+    {
+      "id": "s5",
+      "purpose": "回到有反光的角膜和睫毛",
+      "opening_state": "虹膜纤维填满画面",
+      "ending_state": "再次闭眼"
+    },
+    {
+      "id": "s6",
+      "purpose": "完整展示面部轮廓",
+      "opening_state": "再次闭眼",
+      "ending_state": "回到第九版双眼机位"
+    },
+    {
+      "id": "s7",
+      "purpose": "用双眼完成揭晓与署名",
+      "opening_state": "回到第九版双眼机位",
+      "ending_state": "文字淡出，视线保留"
+    }
+  ],
+  "requests": [
+    {
+      "id": "rs1",
+      "media_type": "video",
+      "shot_ids": [
+        "s1"
+      ],
+      "reference_ids": [
+        "portrait"
+      ],
+      "prompt_file": "prompts/direction.md",
+      "provider": "Local Blender",
+      "model": "Cycles 4.5.15",
+      "mode": "3D render",
+      "duration_s": 1.5,
+      "params": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "frame_range": [
+          0,
+          35
+        ]
+      },
+      "candidate_count": 1,
+      "estimated_total_cost": 0,
+      "actual_cost": 0,
+      "status": "completed",
+      "bindings": {
+        "portrait": "../Retinol-CG9/Portrait_IX.blend"
+      }
+    },
+    {
+      "id": "rs2",
+      "media_type": "video",
+      "shot_ids": [
+        "s2"
+      ],
+      "reference_ids": [
+        "portrait"
+      ],
+      "prompt_file": "prompts/direction.md",
+      "provider": "Local Blender",
+      "model": "Cycles 4.5.15",
+      "mode": "3D render",
+      "duration_s": 1.5,
+      "params": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "frame_range": [
+          36,
+          71
+        ]
+      },
+      "candidate_count": 1,
+      "estimated_total_cost": 0,
+      "actual_cost": 0,
+      "status": "completed",
+      "bindings": {
+        "portrait": "../Retinol-CG9/Portrait_IX.blend"
+      }
+    },
+    {
+      "id": "rs3",
+      "media_type": "video",
+      "shot_ids": [
+        "s3"
+      ],
+      "reference_ids": [
+        "portrait"
+      ],
+      "prompt_file": "prompts/direction.md",
+      "provider": "Local Blender",
+      "model": "Cycles 4.5.15",
+      "mode": "3D render",
+      "duration_s": 1.5,
+      "params": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "frame_range": [
+          72,
+          107
+        ]
+      },
+      "candidate_count": 1,
+      "estimated_total_cost": 0,
+      "actual_cost": 0,
+      "status": "completed",
+      "bindings": {
+        "portrait": "../Retinol-CG9/Portrait_IX.blend"
+      }
+    },
+    {
+      "id": "rs4",
+      "media_type": "video",
+      "shot_ids": [
+        "s4"
+      ],
+      "reference_ids": [
+        "fibres"
+      ],
+      "prompt_file": "prompts/direction.md",
+      "provider": "Local Blender",
+      "model": "Cycles 4.5.15",
+      "mode": "3D render",
+      "duration_s": 1.5,
+      "params": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "frame_range": [
+          108,
+          143
+        ]
+      },
+      "candidate_count": 1,
+      "estimated_total_cost": 0,
+      "actual_cost": 0,
+      "status": "completed",
+      "bindings": {
+        "fibres": "edit/Stroma.blend"
+      }
+    },
+    {
+      "id": "rs5",
+      "media_type": "video",
+      "shot_ids": [
+        "s5"
+      ],
+      "reference_ids": [
+        "portrait"
+      ],
+      "prompt_file": "prompts/direction.md",
+      "provider": "Local Blender",
+      "model": "Cycles 4.5.15",
+      "mode": "3D render",
+      "duration_s": 1.5,
+      "params": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "frame_range": [
+          144,
+          179
+        ]
+      },
+      "candidate_count": 1,
+      "estimated_total_cost": 0,
+      "actual_cost": 0,
+      "status": "completed",
+      "bindings": {
+        "portrait": "../Retinol-CG9/Portrait_IX.blend"
+      }
+    },
+    {
+      "id": "rs6",
+      "media_type": "video",
+      "shot_ids": [
+        "s6"
+      ],
+      "reference_ids": [
+        "portrait"
+      ],
+      "prompt_file": "prompts/direction.md",
+      "provider": "Local Blender",
+      "model": "Cycles 4.5.15",
+      "mode": "3D render",
+      "duration_s": 1.5,
+      "params": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "frame_range": [
+          180,
+          215
+        ]
+      },
+      "candidate_count": 1,
+      "estimated_total_cost": 0,
+      "actual_cost": 0,
+      "status": "completed",
+      "bindings": {
+        "portrait": "../Retinol-CG9/Portrait_IX.blend"
+      }
+    },
+    {
+      "id": "rs7",
+      "media_type": "video",
+      "shot_ids": [
+        "s7"
+      ],
+      "reference_ids": [
+        "hero"
+      ],
+      "prompt_file": "prompts/direction.md",
+      "provider": "Local Blender",
+      "model": "Cycles 4.5.15",
+      "mode": "Existing render frames",
+      "duration_s": 3.0,
+      "params": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "frame_range": [
+          216,
+          287
+        ]
+      },
+      "candidate_count": 1,
+      "estimated_total_cost": 0,
+      "actual_cost": 0,
+      "status": "completed",
+      "bindings": {
+        "hero": "../Retinol-CG9/optics/cg_0059.png"
+      }
+    },
+    {
+      "id": "music",
+      "media_type": "audio",
+      "shot_ids": [],
+      "purpose": "Original 80 BPM instrumental and sound effects",
+      "reference_ids": [],
+      "prompt_file": "prompts/direction.md",
+      "provider": "Local Python",
+      "model": "score.py",
+      "mode": "Original synthesis",
+      "duration_s": 12,
+      "params": {
+        "sample_rate": 48000,
+        "channels": 2
+      },
+      "candidate_count": 1,
+      "estimated_total_cost": 0,
+      "actual_cost": 0,
+      "status": "completed",
+      "bindings": {}
+    }
+  ],
+  "timeline": [
+    {
+      "request_id": "rs1",
+      "clip_path": "plates/f000.png",
+      "at": 0.0,
+      "source_in": 0.0,
+      "source_out": 1.5,
+      "source_duration_s": 1.5,
+      "source_type": "Image sequence, first file",
+      "label": "眼神"
+    },
+    {
+      "request_id": "rs2",
+      "clip_path": "plates/f036.png",
+      "at": 1.5,
+      "source_in": 0.0,
+      "source_out": 1.5,
+      "source_duration_s": 1.5,
+      "source_type": "Image sequence, first file",
+      "label": "灰模"
+    },
+    {
+      "request_id": "rs3",
+      "clip_path": "plates/f072.png",
+      "at": 3.0,
+      "source_in": 0.0,
+      "source_out": 1.5,
+      "source_duration_s": 1.5,
+      "source_type": "Image sequence, first file",
+      "label": "网格"
+    },
+    {
+      "request_id": "rs4",
+      "clip_path": "plates/f108.png",
+      "at": 4.5,
+      "source_in": 0.0,
+      "source_out": 1.5,
+      "source_duration_s": 1.5,
+      "source_type": "Image sequence, first file",
+      "label": "虹膜"
+    },
+    {
+      "request_id": "rs5",
+      "clip_path": "plates/f144.png",
+      "at": 6.0,
+      "source_in": 0.0,
+      "source_out": 1.5,
+      "source_duration_s": 1.5,
+      "source_type": "Image sequence, first file",
+      "label": "睫毛"
+    },
+    {
+      "request_id": "rs6",
+      "clip_path": "plates/f180.png",
+      "at": 7.5,
+      "source_in": 0.0,
+      "source_out": 1.5,
+      "source_duration_s": 1.5,
+      "source_type": "Image sequence, first file",
+      "label": "揭晓"
+    },
+    {
+      "request_id": "rs7",
+      "clip_path": "../Retinol-CG9/optics/cg_0059.png",
+      "at": 9.0,
+      "source_in": 0.0,
+      "source_out": 3.0,
+      "source_duration_s": 3.0,
+      "source_type": "Image sequence, first file",
+      "label": "第九版"
+    }
+  ],
+  "delivery": {
+    "final_path": "delivery/BLINK_X.mp4",
+    "edit_project": "src/cut.py",
+    "limitations": [
+      "第一人称宣传文案由发布者自行选择。未登录或上传到 X。",
+      "金线是曲面网格可视化，虹膜纤维为独立建模的艺术化特写。"
+    ],
+    "technical_review": {
+      "status": "passed",
+      "evidence": "reviews\\technical.md"
+    },
+    "audio_review": {
+      "status": "passed",
+      "evidence": "reviews\\audio.md"
+    },
+    "visual_review": {
+      "status": "passed",
+      "evidence": "reviews\\visual.md"
+    }
+  }
+}

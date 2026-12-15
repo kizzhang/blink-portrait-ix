@@ -1,46 +1,56 @@
-> GitHub edition · [Download the project files and finished films](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0). Extract all ten ZIPs into one directory. The two optional MP4 files belong in Retinol-X/delivery.
->
-> GitHub 发布包按模块拆分。将 10 个 ZIP 解压到同一目录，两个视频另下载到 Retinol-X/delivery 即可还原完整交付结构。
+# BLINK　/　Film edit　·　剪辑与重渲
 
-# BLINK / Portrait IX
+[Film](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/BLINK_IX_2_X.mp4) · [Clean master](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/BLINK_IX_2_clean.mp4) · [Shot notes](prompts/direction.md) · [Timeline JSON](project.json) · [Portrait](../Retinol-CG9/README.md)
 
-12 秒的 X 横版作品展示。第九版眼球、睫毛、皮肤、鬓发和动画由 Blender Cycles 渲染。片中没有真人照片或 AI 生成画面，也没有护肤功效宣称。
+![The film in 32 frames, from the first catchlight to the end credit](reviews/timeline.jpg)
 
-- [发布版](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4) 含英文片尾、原创器乐和拟音。
-- [无字版](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_clean.mp4) 保留声音，以便自行署名。
-- [封面](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_cover.jpg) 将同一次曝光构图下的两种材质对齐。
-- [分镜](prompts/direction.md) 与 [时间线清单](project.json) 记录各段用途和帧号。
-- [剪辑脚本](src/cut.py) 负责按帧组接、片尾排版及最终编码。
-- [声音文件](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_Project.zip) 位于解压后的 `Retinol-X/audio` 目录。原创音乐、拟音和混音均为 48 kHz 立体声。[score.py](audio/score.py) 是音频合成源文件。
+## Re-cut from the finished frames　/　使用成片帧重剪
 
-## 画面说明
+Run `python get_project.py --edit-only` from the [repository](https://github.com/kizzhang/blink-portrait-ix/tree/v1.2.0). The full download also works. Change into `BLINK-IX.2/Retinol-X`. The commands below overwrite the two output movies. Make a copy first if you want to keep the originals.
 
-金线使用自定义网格着色器沿模型网格参数分布，便于在手机上看清曲面转折。虹膜镜头单独建模，采用放大的立体纤维和移动灯光。这两段属于造型展示。片中没有录制 Blender 界面。镜头柔光、暗角和封面用 Blender 合成器制作。部分皮肤镜头在 Blender Python 内使用 OpenCV 作运动补偿降噪，未补帧。最终字幕用 Skia 排版，经 FFmpeg 编码。
+在仓库根目录执行下载命令，进入还原出的 `BLINK-IX.2/Retinol-X`。仅重剪需要 Python、NumPy、OpenCV、skia-python、FFmpeg 和 FFprobe。片尾使用 Windows 的 Baskerville 和 Century Gothic Bold。其他系统可在 [cut.py](src/cut.py) 中替换字体目录及文件名。
 
-## 修改与重建
+```sh
+python -m pip install numpy opencv-python skia-python
+python src/cut.py test
+python src/cut.py
+python src/qa.py
+```
 
-制作包中 Retinol-X 是工作目录，Retinol-CG9 保留打包的第九版模型和最后 72 帧的合成结果。所有交付视频可直接播放。文件使用相对路径。建议在副本内改动，输出会覆盖同名文件。
+The first test writes `reviews/title.jpg`. The edit then produces the credited film and the clean master in `delivery/`. Both use the same stereo mix. To change the end card, edit the two text calls in `title()` in [cut.py](src/cut.py). To change the mix, replace `audio/mix.wav` with a 12-second, 48 kHz stereo file. The original [score generator](audio/score.py) also needs SciPy, SoundFile and pyloudnorm.
 
-改字或重剪只需编辑 `src/cut.py` 并运行 `python src/cut.py`。片尾使用本机 Windows 字体 Baskerville 和 Century Gothic Bold，其他机器可替换。需要 Python、NumPy、OpenCV、skia-python 和可调用的 FFmpeg。
+先检查片尾预览，再导出带署名与无字两个版本。声音分轨在 `audio/music.wav` 和 `audio/sfx.wav`，原始混音在 `audio/mix.wav`。运行 [qa.py](src/qa.py) 会逐帧解码、检查声画时长并输出[检测结果](reviews/qa.json)。
 
-完全重渲需要 Blender 4.5 LTS、支持 OptiX 的 NVIDIA GPU 和能由 Blender Python 导入的 NumPy 与 OpenCV。以下命令在 Retinol-X 根目录执行。若 OpenCV 不在 Blender 的模块搜索路径中，可在 steady.py 命令的 215 后面加入 modules 和兼容的 site-packages 位置。两个眼部镜头均从同一个打包模型重新加载。
+## Timeline　/　时间线
 
-```powershell
-blender -b --factory-startup ../Retinol-CG9/Portrait_IX.blend -P src/scene.py -- 0 107
+Frame numbers start at zero and the ends below are inclusive. The closing sequence uses the portrait scene’s own frame numbers.
+
+| Time | Edit frames | Picture | Files |
+| --- | --- | --- | --- |
+| 0–1.5 s | 000–035 | First blink · 第一次眨眼 | `plates/f000.png` … `f035.png` |
+| 1.5–4.5 s | 036–107 | Clay and gold · 灰模与金线 | `plates/f036.png` … `f107.png` |
+| 4.5–6 s | 108–143 | Iris fibres · 虹膜纤维 | `plates/f108.png` … `f143.png` |
+| 6–9 s | 144–215 | Profile and second blink · 侧面、眨眼与拉远 | `plates/f144.png` … `f215.png` |
+| 9–12 s | 216–287 | Portrait · 双眼与片尾 | `../Retinol-CG9/optics/cg_0059.png` … `cg_0130.png` |
+
+The gold grid is a shader driven by surface coordinates. The iris insert uses a separate fibre model. [scene.py](src/scene.py) maps both blinks to frame 32 of the same portrait rig, at edit frames 36 and 180.
+
+## Render from Blender　/　从场景重渲
+
+Start from a full download. Use the [portrait guide](../Retinol-CG9/README.md) first if changing the last 72 frames. The supplied render scripts target Blender 4.5 LTS with NVIDIA OptiX. The temporal pass requires OpenCV inside Blender Python. Its command accepts `modules "path/to/site-packages"` after `215`.
+
+使用完整下载版，在 `Retinol-X` 下运行。第 108 至 143 帧由 [stroma.py](src/stroma.py) 独立生成。参数 `save` 会覆盖 `edit/Stroma.blend`，请保留自己的修改。皮肤镜头的部分帧经过运动补偿降噪，眼睑快速运动的区段保留原始采样。
+
+```sh
+blender -b --factory-startup ../Retinol-CG9/Portrait_IX_2.blend -P src/scene.py -- 0 107
 blender -b --factory-startup -P src/stroma.py -- movie save
-blender -b --factory-startup ../Retinol-CG9/Portrait_IX.blend -P src/scene.py -- 144 215
+blender -b --factory-startup ../Retinol-CG9/Portrait_IX_2.blend -P src/scene.py -- 144 215
 blender -b --factory-startup -P src/steady.py -- 0 215
 blender -b --factory-startup -P src/grade.py -- 0 215
-blender -b --factory-startup ../Retinol-CG9/Portrait_IX.blend -P src/scene.py -- poster
+blender -b --factory-startup ../Retinol-CG9/Portrait_IX_2.blend -P src/scene.py -- poster
 blender -b --factory-startup -P src/cover.py
 python src/cut.py
 python src/qa.py
 ```
 
-最后 72 帧衔接第九版原工程的第 59 至第 130 帧。若需重渲这部分，在解压后的 `Retinol-CG9` 目录执行以下命令。这里重建 144 帧，让降噪程序能读取镜头前后的相邻帧。完成后回到 `Retinol-X` 运行 `python src/cut.py`。
-
-```powershell
-blender -b --factory-startup Portrait_IX.blend -P src/render.py -- 1 144
-blender -b --factory-startup -P src/steady.py -- 1 144
-blender -b --factory-startup -P src/lens.py -- short
-```
+Use [project.py](src/project.py) to regenerate the timeline index. [pack.py](src/pack.py) bundles the scripts, sound, iris and documentation in an extracted project. The portrait, film frames and review kit are distributed separately.

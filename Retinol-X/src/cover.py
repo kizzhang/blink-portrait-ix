@@ -2,6 +2,7 @@
 from pathlib import Path
 import bpy as b,numpy as np,os
 root=Path(__file__).resolve().parent.parent;os.chdir(root)
+for folder in ('raw','edit','test','delivery'):(root/folder).mkdir(exist_ok=True)
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
 s.use_nodes=True
@@ -39,5 +40,5 @@ a=mix('MULTIPLY',1.,pic('test/grid.png'),lens)
 f=mix('MIX',mask,a,pic('plates/f000.png'))
 result=mix('ADD',1.,f,glow)
 link(result,node('Composite').inputs[0])
-s.render.filepath=str(root/'delivery'/'BLINK_cover.jpg')
+s.render.filepath=str(root/'delivery'/'BLINK_IX_2_cover.jpg')
 b.ops.render.render(write_still=True)

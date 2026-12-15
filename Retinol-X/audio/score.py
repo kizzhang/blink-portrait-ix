@@ -1,4 +1,4 @@
-"""AFTERIMAGE / 12.000 second original instrumental and tactile sound design for the Retinol X spot.
+"""AFTERIMAGE / 12.000 second original instrumental and tactile sound design for the BLINK short film.
 Run with Python, NumPy, SciPy, PyLoudNorm and SoundFile in any directory.
 No external recordings, models or downloads. Repeatable seeded oscillators, modal resonance,
 shaped noise and hand-scored events. Every event, reverb and filter wraps across the edit point.

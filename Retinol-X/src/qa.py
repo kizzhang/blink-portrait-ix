@@ -1,9 +1,10 @@
 import cv2 as cv,numpy as np,subprocess,json,os
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent.parent)
+for folder in ('delivery','reviews'):Path(folder).mkdir(exist_ok=True)
 cv.setNumThreads(2)
 results={}
-for clip in ['BLINK_X','BLINK_clean']:
+for clip in ['BLINK_IX_2_X','BLINK_IX_2_clean']:
  file='delivery/'+clip+'.mp4'
  meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,r_frame_rate,pix_fmt,profile,start_time,nb_frames,duration,bit_rate,sample_rate,channels','-of','json',file]))
  v,a=meta['streams']
@@ -28,7 +29,7 @@ for clip in ['BLINK_X','BLINK_clean']:
  cap.release()
  data=np.asarray(log);assert min(data[1:,3])>0 and min(data[:,1])>6.
  np.savetxt('reviews/'+clip+'_frames.csv',data,fmt=['%d','%.4f','%.4f','%.4f'],delimiter=',',header='n,Y_mean,Y_std,temporal_absdiff')
- if clip=='BLINK_X':
+ if clip=='BLINK_IX_2_X':
   def grid(x,k):return np.vstack([np.hstack(x[i:i+k]) for i in range(0,len(x),k)])
   cv.imwrite('reviews/timeline.jpg',grid(rows,4),[1,96])
   cv.imwrite('reviews/cuts.jpg',grid(cut[3:]+cut[:3],6),[1,96])

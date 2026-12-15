@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLINK · Portrait IX.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11100f;color:#efe7db;font:14px/1.5 "Microsoft YaHei",system-ui,sans-serif;accent-color:#e7bb8d}
+main{max-width:1640px;width:94vw;margin:0 auto;padding:clamp(12px,2.3vh,32px) 0 20px}
+header,nav,.tools,.set,.timeline,footer{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between}header{margin-bottom:14px;flex-wrap:wrap}h1{font:400 clamp(26px,2.6vw,42px)/1.24 Baskerville,Georgia,serif;letter-spacing:.065em;margin:0}h1 span{font:13px "Segoe UI",sans-serif;letter-spacing:.19em;color:#d9b188;vertical-align:middle;margin-left:12px}
+nav,.tools,.set{flex-wrap:wrap}
+button,a,select{color:#ded6ca;font:inherit;cursor:pointer;background:none;border:1px solid transparent;text-decoration:none;padding:7px 11px;border-radius:5px}
+button:hover,button.active,select:hover{background:#302923;color:#ffd3a4}button.active{box-shadow:inset 0 0 0 1px #604839}button:disabled{opacity:.35;cursor:default}
+button:focus-visible,a:focus-visible{outline:1px solid #ffd3a4}button#play{background:#e9c398;color:#281c13;padding:8px 23px;font-weight:600}
+.stage{background:#090808;max-width:100%;position:relative;overflow:hidden;height:min(68vh,52.875vw);margin:auto;aspect-ratio:16/9}
+video{width:100%;height:100%;display:block;transform-origin:0 0;object-fit:contain}
+#wait{display:none;position:absolute;background:#171310ef;inset:0;align-items:center;justify-content:center;color:#dfc9ae}
+.timeline{margin-top:10px;gap:16px}#pos,output{font:14px Consolas,monospace;letter-spacing:.03em;min-width:64px;color:#dbcbb6;white-space:nowrap}
+input{width:100%;accent-color:#e6b784;cursor:pointer;height:6px}#at{text-align:right}
+.tools{justify-content:space-between;margin:15px 0 14px}
+.set{gap:2px}.set+.set{margin-left:4px}
+footer{border-top:1px solid #302c27;padding-top:11px;color:#a2988d;font-size:13px;flex-wrap:wrap}
+footer a{color:#e5bf96;padding:0}footer div{display:flex;flex-wrap:wrap;align-items:center;gap:17px}
+@media(max-width:820px){nav{gap:3px}button{padding:6px 8px}.tools{align-items:flex-start}body{font-size:13px}h1 span{font-size:11px}header{margin-bottom:9px}.timeline{gap:4px}#at,#pos{font-size:12px;min-width:52px}}
+
+#split{background:#181411;position:relative;width:min(94vw,119vh);color:inherit;margin:auto;border:1px solid #534133;padding:0;overflow:hidden;border-radius:8px}
+#split::backdrop{background:#0c0908d9;backdrop-filter:blur(7px)}
+#split header{padding:10px 14px;margin:0;gap:5px}
+#split strong{font:16px 'Segoe UI',sans-serif;padding-left:8px;color:#e3c098}
+#split .pair{aspect-ratio:16/9;width:100%;position:relative;overflow:hidden;isolation:isolate;cursor:ew-resize;background:#191410;touch-action:none;--wipe:50%}
+.pair div{position:absolute;inset:0;overflow:hidden}
+.pair img{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;pointer-events:none;user-select:none}
+.pair .old{clip-path:inset(0 calc(100% - var(--wipe)) 0 0)}
+.pair i{position:absolute;top:0;height:100%;left:var(--wipe);width:1px;background:#ffe9cf;box-shadow:0 0 5px #230d02}
+.pair i::after{content:'◀　▶';font-style:normal;font-size:10px;position:absolute;bottom:9%;transform:translateX(-50%);white-space:nowrap;background:#190e08a3;padding:6px 10px;border:1px solid #ffffff80;border-radius:18px}
+.pair b{position:absolute;top:3%;font:20px Baskerville,Georgia,serif;letter-spacing:.04em;background:#1d120aa8;color:#fff4dc;border-radius:4px;padding:4px 10px;pointer-events:none}
+#split input{width:100%;position:absolute;inset:0;opacity:0;height:100%;cursor:ew-resize;margin:0;touch-action:none}
+#split .pair:focus-within{outline:1px solid #dda869;outline-offset:-2px}
+#split footer{padding:12px 19px;gap:8px}
+@media(max-width:620px){#split header{padding:5px}#split strong{font-size:13px}.pair b{font-size:15px}#split footer{font-size:12px}}
+#lang{color:#d9b188;border:1px solid #574635;font-size:12px}
+@media(max-width:650px){.tools{gap:6px}main{width:96vw}footer div{gap:8px 16px}.stage{height:54vw;width:96vw}h1{width:100%}.timeline{margin-bottom:10px}.set{margin-left:0!important}button{padding:6px 7px}.set button{font-size:12px}}
+</style>
+<main>
+<header><h1>BLINK <span>PORTRAIT &nbsp; IX.2</span></h1>
+<nav aria-label="选择影片"><button data-film="new" class="active">IX.2 新版</button><button data-film="old">IX.1 上版</button><button data-film="match">同步对照</button><button data-film="macro">微距慢放</button><button data-film="film">宣传片</button><button id="stillCompare">4K 滑动对比</button><button id="lang">EN</button></nav></header>
+<div class="stage"><video id="eye" preload="auto" loop playsinline muted src="Retinol-CG9/delivery/Portrait_IX_2.mp4"></video><div id="wait">请先解压审片包，保留全部文件夹</div></div>
+<div class="timeline"><output id="pos">0.00 s</output><input type="range" id="seek" min="0" max="143" step="1" value="0" aria-label="逐帧拖动"><output id="at">001/144</output></div>
+<div class="tools">
+<div class="set"><button id="play">播放</button><button id="prev" aria-label="上一帧">←</button><button id="next" aria-label="下一帧">→</button><button id="repeat">循环眨眼</button></div>
+<div class="set" aria-label="播放速度"><button data-rate=".25">¼×</button><button data-rate=".5">½×</button><button class="active" data-rate="1">1×</button></div>
+<div class="set" aria-label="取景范围"><button data-view="face" class="active">全画面</button><button data-view="one">右侧眼睛</button><button data-view="nasal">左内眼角</button><button data-view="inner">右内眼角</button><button data-view="outer">外眼角</button></div>
+<button id="sound" hidden>开启声音</button>
+</div>
+<footer><span>空格播放或暂停　← → 逐帧看　按 A 在同一帧切换版本</span><div><a href="Retinol-CG9/delivery/Portrait_IX_2_Blender.mp4">原生合成版</a><a href="Retinol-CG9/delivery/Corners_IX_2.jpg">放大对照图</a><a href="Retinol-CG9/delivery/Portrait_IX_2_UHD.png">4K 静帧</a><a href="Retinol-X/delivery/BLINK_IX_2_clean.mp4">无字成片</a></div></footer>
+</main>
+<dialog id="split" aria-label="4K 内眼角对照">
+<header><strong>4K　/　同帧对照</strong>
+<div class="set"><button data-wipe="left">左内眼角</button><button data-wipe="right" class="active">右内眼角</button><button data-wipe="whole">双眼</button></div>
+<button id="dismiss">关闭　×</button></header>
+<div class="pair" id="pair">
+<div><img id="stillNew" alt="新版 4K 静帧"></div>
+<div class="old"><img id="stillOld" alt="上版 4K 静帧"></div>
+<i></i><b style="left:2%">IX.1</b><b style="right:2%">IX.2</b>
+<input type="range" min="0" max="1000" step="1" value="500" id="slider" aria-label="上一版画面所占宽度">
+</div>
+<footer><span>左右拖动查看同一位置的变化</span><span id="stillStatus">正在加载两张 4K 静帧</span></footer>
+</dialog>
+<script>
+const $=id=>document.getElementById(id),v=$("eye"),seek=$("seek")
+const terms={
+ "IX.2 新版":"IX.2 Current","IX.1 上版":"IX.1 Previous","同步对照":"Side by side","微距慢放":"Slow motion","宣传片":"Film","4K 滑动对比":"4K slider",
+ "全画面":"Full frame","右侧眼睛":"Right eye","左内眼角":"Left inner corner","右内眼角":"Right inner corner","外眼角":"Outer corner",
+ "播放":"Play","暂停":"Pause","循环眨眼":"Loop blink","开启声音":"Sound on","静音":"Mute","关闭　×":"Close  ×","4K　/　同帧对照":"4K　/　Still comparison",
+ "请先解压审片包，保留全部文件夹":"Extract the whole review ZIP before opening this page.",
+ "空格播放或暂停　← → 逐帧看　按 A 在同一帧切换版本":"Space to play　← → step　A to switch portraits",
+ "原生合成版":"Blender composite","放大对照图":"Detail sheet","4K 静帧":"4K still","无字成片":"Text-free film",
+ "左右拖动查看同一位置的变化":"Drag to compare the same frame","双眼":"Both eyes","正在加载两张 4K 静帧":"Loading both stills…",
+ "请检查两版 4K 静帧的位置":"Check that both 4K stills are present.","选择影片":"Clip","逐帧拖动":"Frame","上一帧":"Previous frame","下一帧":"Next frame",
+ "播放速度":"Speed","取景范围":"Crop","4K 内眼角对照":"4K comparison","新版 4K 静帧":"Current portrait","上版 4K 静帧":"Previous portrait","上一版画面所占宽度":"Previous portrait width"
+}
+const reverse=Object.fromEntries(Object.entries(terms).map(([zh,en])=>[en,zh]))
+let english=false
+function localize(s){return english?terms[s]||s:reverse[s]||s}
+function language(en){
+ english=en
+ document.documentElement.lang=en?"en":"zh-Hans"
+ for(const el of document.querySelectorAll("button,footer span,footer a,strong,#wait,[aria-label],[alt]")){
+  if(!el.children.length && el.tagName!=="INPUT" && el.tagName!=="IMG")el.textContent=localize(el.textContent)
+  for(const key of ["aria-label","alt"])if(el.hasAttribute(key))el.setAttribute(key,localize(el.getAttribute(key)))
+ }
+ $("lang").textContent=en?"中文":"EN"
+}
+$("lang").onclick=()=>language(!english)
+language(!navigator.language.toLowerCase().startsWith("zh"))
+const tracks={macro:["Retinol-CG9/delivery/Canthus_IX_2.mp4",72],new:["Retinol-CG9/delivery/Portrait_IX_2.mp4",144],old:["Retinol-CG9.1/delivery/Portrait_IX_1.mp4",144],match:["Retinol-CG9/delivery/Blink_IX_1_vs_IX_2.mp4",216],film:["Retinol-X/delivery/BLINK_IX_2_X.mp4",288]}
+let film="new",rate=1,repeat=false,view="face",idx=0,serial=0
+const track=()=>film==="new"||film==="old"
+const buttons=(key,fn)=>document.querySelectorAll("[data-"+key+"]").forEach(b=>fn(b,b.dataset[key]))
+const select=(key,x)=>buttons(key,(b,t)=>b.classList.toggle("active",x===t))
+const frame=()=>Math.min(+seek.max,Math.floor(v.currentTime*24+.001))
+function display(){
+ idx=frame();seek.value=idx
+ $("at").textContent=String(idx+1).padStart(3,"0")+"/"+tracks[film][1]
+ $("pos").textContent=(idx/24).toFixed(2)+" s"
+}
+function go(i,pause=true){
+ if(pause)v.pause()
+ idx=Math.max(0,Math.min(+seek.max,i))
+ v.currentTime=(idx+.05)/24; display()
+}
+function zoom(name){
+ view=track()?name:"face";select("view",view)
+ let [s,x,y]={face:[1,960,540],one:[2.6,1490,631],nasal:[6,712,700],inner:[6,1323,680],outer:[6,1682,682]}[view]
+ v.style.transform="translate("+(50-s*x*100/1920)+"%,"+(50-s*y*100/1080)+"%) scale("+s+")"
+}
+function setRepeat(x){repeat=x&&track();$("repeat").classList.toggle("active",repeat);if(repeat)go(19,false)}
+async function choose(t){
+ if(t===film)return
+ const r=++serial,keep=track()&&["new","old"].includes(t),was=!v.paused
+ let time=keep?v.currentTime:0;v.pause()
+ film=t;select("film",t);seek.max=tracks[t][1]-1
+ if(!keep){setRepeat(false);zoom("face")}
+ buttons("view",(b,k)=>b.disabled=!track()&&k!=="face")
+ $("repeat").disabled=!track();$("sound").hidden=film!=="film"
+ $("wait").style.display="none"
+ v.src=tracks[t][0];v.playbackRate=rate
+ v.onloadedmetadata=async()=>{if(r!==serial)return;v.playbackRate=rate;v.currentTime=time;display();if(was)await v.play().catch(()=>{})}
+ v.load()
+}
+function toggle(){if(v.paused)v.play().catch(()=>{});else v.pause()}
+buttons("film",(b,k)=>b.onclick=()=>choose(k))
+buttons("view",(b,k)=>b.onclick=()=>zoom(k))
+buttons("rate",(b,k)=>b.onclick=()=>{rate=+k;v.playbackRate=rate;select("rate",k)})
+$("play").onclick=toggle
+$("repeat").onclick=()=>{setRepeat(!repeat);if(repeat)v.play().catch(()=>{})}
+$("sound").onclick=()=>{v.muted=!v.muted;$("sound").textContent=v.muted?localize("开启声音"):localize("静音")}
+$("prev").onclick=()=>go(idx-1);$("next").onclick=()=>go(idx+1)
+seek.oninput=()=>go(+seek.value)
+v.onplay=()=>{$("play").textContent=localize("暂停")}
+v.onpause=()=>{$("play").textContent=localize("播放")}
+v.onerror=()=>{$("wait").style.display="flex"}
+v.onloadeddata=display;v.onseeked=display
+const pair=$("pair"),slider=$("slider"),split=$("split")
+function focusStill(which){
+ const [factor,cx,cy]={left:[7,712,700],right:[7,1323,680],whole:[1.13,960,602]}[which]
+ select("wipe",which)
+ pair.querySelectorAll("img").forEach(im=>im.style.transform="translate("+(50-factor*cx*100/1920)+"%,"+(50-factor*cy*100/1080)+"%) scale("+factor+")")
+ slider.value=500;slider.oninput()
+}
+buttons("wipe",(b,k)=>b.onclick=()=>focusStill(k))
+slider.oninput=()=>pair.style.setProperty("--wipe",(+slider.value/10)+"%")
+$("dismiss").onclick=()=>split.close()
+$("stillCompare").onclick=async()=>{
+ v.pause()
+ split.showModal()
+ focusStill(view==="nasal"?"left":"right")
+ const a=$("stillOld"),b=$("stillNew")
+ if(!a.src)a.src="Retinol-CG9.1/delivery/Portrait_IX_1_UHD.png"
+ if(!b.src)b.src="Retinol-CG9/delivery/Portrait_IX_2_UHD.png"
+ try{
+  await Promise.all([a.decode(),b.decode()])
+  $("stillStatus").textContent="3840 × 2160　·　F 001"
+ }catch{$("stillStatus").textContent=localize("请检查两版 4K 静帧的位置")}
+}
+window.addEventListener("keydown",e=>{
+ if(split.open)return
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.code==="Space"){e.preventDefault();toggle()}
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(idx+(e.key==="ArrowRight"?1:-1))}
+ if(track()&&e.code==="KeyA")choose(film==="new"?"old":"new")
+})
+function tick(){if(!v.paused&&!v.seeking){if(repeat&&v.currentTime>=46/24)go(19,false);display()}requestAnimationFrame(tick)}
+tick()
+</script>
+</html>

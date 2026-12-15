@@ -1,15 +1,35 @@
+"""Bundle the editable film, iris and audio separately from the large portrait and frame archives."""
 from pathlib import Path
-import os,zipfile
-os.chdir(Path(__file__).resolve().parent.parent)
-p9=Path('../Retinol-CG9')
-spec=['README.md','project.json','prompts/direction.md','edit/Stroma.blend','audio/score.py','audio/music.wav','audio/sfx.wav','audio/mix.wav','delivery/BLINK_X.mp4','delivery/BLINK_clean.mp4','delivery/BLINK_cover.jpg','delivery/X_copy.txt','reviews/playback.jpg','reviews/playback.json','reviews/cuts.jpg','reviews/qa.json','reviews/timeline.jpg','reviews/technical.md','reviews/visual.md','reviews/audio.md']
-spec+=['src/'+p+'.py' for p in ['scene','stroma','steady','grade','cover','cut','qa','project','pack','play']]
-spec+=['plates/f%03d.png'%i for i in range(216)]
-other=['Portrait_IX.blend','src/render.py','src/steady.py','src/lens.py','README.txt']+['optics/cg_%04d.png'%i for i in range(59,131)]
-dest=Path('delivery/BLINK_Source.zip')
-with zipfile.ZipFile(dest,'w',zipfile.ZIP_STORED,allowZip64=True) as z:
- for p in ['raw','clean','test']:z.writestr('Retinol-X/'+p+'/',b'')
- for p in spec:z.write(p,'Retinol-X/'+p)
- for p in other:z.write(p9/p,'Retinol-CG9/'+p)
-with zipfile.ZipFile(dest) as z:assert z.testzip() is None
-print('Verified',dest,dest.stat().st_size)
+import argparse
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def bundle(root, output):
+    files = [
+        "Retinol-CG9/README.md",
+        "Retinol-X/README.md", "Retinol-X/project.json", "Retinol-X/prompts/direction.md",
+        "Retinol-X/edit/Stroma.blend", "Retinol-X/audio/score.py",
+        "Retinol-X/audio/music.wav", "Retinol-X/audio/sfx.wav", "Retinol-X/audio/mix.wav",
+        "Retinol-X/reviews/timeline.jpg", "Retinol-X/reviews/qa.json",
+    ]
+    for folder in ("Retinol-CG9", "Retinol-X"):
+        files += [f.relative_to(root).as_posix() for f in sorted((root / folder / "src").glob("*.py"))]
+    missing = [f for f in files if not (root / f).is_file()]
+    if missing:
+        raise FileNotFoundError(f"Run this in an extracted project. Missing {missing}")
+    output.parent.mkdir(exist_ok=True, parents=True)
+    with zipfile.ZipFile(output, "x", zipfile.ZIP_DEFLATED, compresslevel=5) as z:
+        for path in files:
+            z.write(root / path, path)
+    with zipfile.ZipFile(output) as z:
+        if z.testzip() is not None:
+            raise ValueError("Project ZIP did not pass its CRC check")
+    print(f"Packed {len(files)} files into {output}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "Retinol-X/delivery/BLINK_Project.zip")
+    bundle(ROOT, parser.parse_args().output)

@@ -102,11 +102,16 @@ def illum(i):
  if i<36:arr=maps[0]
  elif i<108:arr=maps[36]
  elif i<144:arr=maps[108]
- elif i<180:arr=maps[144]
+ elif i<=169:arr=maps[144]
+ elif i>=215:arr=maps[216]
  else:
-  t=(i-180)/36
-  t=t*t*(3.-2.*t)
-  arr=(1.-t)*maps[0]+t*maps[216]
+  # Follow the profile rim-light fade, then the camera pullback in scene.py.
+  u=min(1.,(i-169)/21.)
+  u=u*u*(3.-2.*u)
+  t=max(0.,(i-180)/35.)
+  g=t*t*(3.-2.*t)+3.*t**3*(1.-t)**2
+  arr=(1.-u)*maps[144]+u*maps[0] if i<190 else maps[0]
+  if g>0.:arr=(1.-g)*arr+g*maps[216]
  mask.image.pixels.foreach_set(arr.ravel());mask.image.update()
 def plate(inputpath,outputpath,n=0,port=False):
  t0=time.time()

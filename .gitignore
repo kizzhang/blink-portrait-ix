@@ -7,3 +7,13 @@ Thumbs.db
 BLINK/
 **/__pycache__/
 *.blend1
+BLINK-IX.2/
+*.blend
+*.wav
+Retinol-X/plates/
+Retinol-X/raw/
+Retinol-X/clean/
+Retinol-X/delivery/
+Retinol-CG9/optics/
+Retinol-CG9/delivery/
+Retinol-CG9.1/

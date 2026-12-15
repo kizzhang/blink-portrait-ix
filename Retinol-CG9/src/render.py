@@ -23,5 +23,7 @@ scene.cycles.denoising_use_gpu=(scene.cycles.device=='GPU')
 scene.render.use_persistent_data=True
 for n in range(first,last+1):
  scene.frame_set(n)
+ scene.render.use_motion_blur=scene.render.motion_blur_shutter>.022
+ scene.cycles.samples=38 if scene.render.use_motion_blur else 24
  scene.render.filepath=str(root/'frames'/('cg_%04d.png'%n))
  b.ops.render.render(write_still=True)

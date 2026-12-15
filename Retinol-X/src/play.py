@@ -4,10 +4,11 @@ from pathlib import Path
 import os,json,base64
 root=Path(__file__).resolve().parent.parent
 os.chdir(root)
+Path('reviews').mkdir(exist_ok=True)
 page_html=Path('reviews/offline.html')
 page_html.write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><title>BLINK / Portrait IX</title>
 <style>body{margin:0;background:black}video{display:block;width:100vw;height:100vh;object-fit:contain}</style>
-<video preload="auto" playsinline muted controls src="../delivery/BLINK_X.mp4"></video></html>""",encoding='utf8')
+<video preload="auto" playsinline muted controls src="../delivery/BLINK_IX_2_X.mp4"></video></html>""",encoding='utf8')
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
 server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)

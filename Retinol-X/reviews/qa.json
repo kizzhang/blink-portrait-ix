@@ -1,0 +1,94 @@
+{
+  "BLINK_IX_2_X": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "start_time": "0.000000",
+        "duration": "12.000000",
+        "bit_rate": "16297105",
+        "nb_frames": "288"
+      },
+      {
+        "codec_name": "aac",
+        "profile": "LC",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "12.000000",
+        "bit_rate": "264167",
+        "nb_frames": "564"
+      }
+    ],
+    "LUFS": "-14.91",
+    "true_peak": "-0.99",
+    "luma_range": [
+      42.90295524691358,
+      122.33955729166667
+    ],
+    "max_changes": [
+      100,
+      92,
+      93,
+      99,
+      94,
+      98,
+      97,
+      96,
+      95,
+      108
+    ],
+    "nbytes": 24851990
+  },
+  "BLINK_IX_2_clean": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "start_time": "0.000000",
+        "duration": "12.000000",
+        "bit_rate": "29035348",
+        "nb_frames": "288"
+      },
+      {
+        "codec_name": "aac",
+        "profile": "LC",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "12.000000",
+        "bit_rate": "264167",
+        "nb_frames": "564"
+      }
+    ],
+    "LUFS": "-14.91",
+    "true_peak": "-0.99",
+    "luma_range": [
+      42.912390046296295,
+      122.33221739969136
+    ],
+    "max_changes": [
+      100,
+      92,
+      93,
+      99,
+      94,
+      98,
+      97,
+      96,
+      95,
+      108
+    ],
+    "nbytes": 43959355
+  }
+}

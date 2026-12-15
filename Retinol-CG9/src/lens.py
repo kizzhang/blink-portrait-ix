@@ -105,7 +105,7 @@ def process(p,dest,n,port=False):
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 if 'hero' in args:
  (root/'delivery').mkdir(exist_ok=True)
- process(Path('test/uhd.png'),'delivery/Portrait_IX_UHD.png',0)
+ process(Path('test/uhd.png'),'delivery/Portrait_IX_2_UHD.png',0)
 if 'look' in args:
  for n in args[1:]:process(Path('test/'+n+'.png'),'test/'+n+'p.png',0)
 if 'still' in args:

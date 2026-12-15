@@ -1,60 +1,76 @@
-# BLINK / Portrait IX
+# BLINK / Portrait IX.2
 
-A 12-second study of a digital eye, rendered in Blender Cycles.
+**Two blinks, twelve seconds.** The first reveals the clay sculpt beneath the skin. The second brings both eyes back into view.
 
-[![A brown eye blinks, revealing the sculpt, a golden surface grid and a close-up of the iris. The camera pulls back to both eyes.](media/BLINK_preview.webp)](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4)
+[**Film + sound**][film] · [**Model**][portrait] · [Project](#get-the-project) · [中文版](README.zh-CN.md)
 
-[Download with sound](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4) · [Text-free film](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_clean.mp4) · [Full-resolution cover](media/BLINK_cover.jpg) · [Full project / 完整工程](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0)
+[![BLINK — a brown eye closes, reopens in clay and turns to gold. The camera moves through iris fibres and returns to both eyes.](media/BLINK_preview.webp)][film]
 
-One blink takes us from the finished portrait to the clay sculpt. A gold grid follows the eyelid, then the camera moves into a separately modeled field of iris fibers. A second blink brings us back to the portrait.
+*Silent preview above. Both [the credited film][film] and [the text-free master][clean] include the original score and sound design.*
 
-The preview above is silent. Both films include the original score and sound design.
+**Blender 4.5 LTS** · Cycles · 1080p · 24 fps
 
-## Films
+## Where to look
 
-| File | Picture | Sound | Size |
-| --- | --- | --- | --- |
-| [BLINK_X.mp4](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4) | 1080p · 24 fps · English end credit | Stereo AAC · 48 kHz | 25.2 MB |
-| [BLINK_clean.mp4](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_clean.mp4) | 1080p · 24 fps · no titles | Stereo AAC · 48 kHz | 44.6 MB |
+**Watch the inner corner as the eye opens.** The lower lid drifts slightly towards the nose during closure. As the upper lid lifts, the wet edge changes shape and the reflection breaks into smaller highlights.
 
-## 制作说明
+[![A slow blink in a close crop of the inner corner, showing the tear line, lower lid and lash roots.](media/Canthus_IX_2.webp)][macro]
 
-这支短片用两次眨眼串起第九版的眼部模型、灰模、金色网格和虹膜微距。网格通过曲面着色器绘制，虹膜纤维为独立搭建的三维特写。人物由 Blender 建模和渲染，未使用真人照片贴图或 AI 生成画面。
+The [three-second close-up][macro] uses **72 separate Cycles renders** sampled a quarter of a scene frame apart. In the [portrait scene][portrait], scrub frames **27–45**. Both lids meet on frame **32**.
 
-[带英文署名的发布版](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_X.mp4) · [无字版](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_clean.mp4) · [封面](media/BLINK_cover.jpg)
+IX.2 rebuilds the pink tissue at the inner corner, softens its transition into the white of the eye, and moves the lashes with their roots. Compare the two revisions in the [synchronised film][compare] or [inspect the 4K still][still].
 
-Blender 4.5 LTS · Cycles · 288 frames · H.264 · 16:9
+<details>
+<summary><strong>IX.1 → IX.2</strong> · Compare the same frame at both inner corners</summary>
 
-## Download the project / 获取工程
+![The same eye in IX.1 on the left and IX.2 on the right. Below each portrait are enlarged crops of the two inner corners.](media/Corners_IX_2.jpg)
 
-From a clone or an unpacked [main branch ZIP](https://github.com/kizzhang/blink-portrait-ix/archive/refs/heads/main.zip), run the following command with Python 3.10 or later.
+The [offline viewer][review] adds a draggable 4K split, single-frame stepping, a blink loop and a language switch. Extract the entire ZIP and open **Review.html**. Press **A** to switch portraits without changing the frame.
+
+</details>
+
+## Get the project
+
+| I want to… | Download | Start here |
+| --- | --- | --- |
+| Watch the short | [With credit · 24.9 MB][film] or [without titles · 44.0 MB][clean] | Both are 12-second MP4s with stereo audio. |
+| Inspect the model | [Portrait_IX_2.blend · 399 MB][portrait] | Open directly in Blender. All six image maps are packed. |
+| Compare revisions | [Offline viewer · 188 MB][review] | Open `Review.html` after extraction. No installation needed. |
+| Explore the iris and score | [Production kit · 22.7 MB][kit] | Open `Retinol-X/edit/Stroma.blend` or listen to the stems in `Retinol-X/audio/`. |
+
+### Restore the full edit
+
+Download the [versioned source ZIP][source], extract it, then run this command beside [get_project.py](get_project.py) with Python 3.10 or later.
 
 ```sh
 python get_project.py
 ```
 
-The [downloader](get_project.py) checks the [SHA-256 manifest](SHA256SUMS) and restores both scenes, the 288 final frames, audio stems, scripts and both films into a new `BLINK` directory. The download is about 1.23 GB. Allow 2.5 GB including the cache. For re-editing without the large portrait model, use `python get_project.py --edit-only`.
+The script verifies the [SHA-256 checksums](SHA256SUMS) and restores both scenes, the offline viewer, the soundtrack, all 288 PNG frames and the finished films into `BLINK-IX.2/`. The full download is **1.35 GB**. Allow **3 GB** including the cache.
 
-用 Python 3.10 或更高版本，在解压后的[主分支](https://github.com/kizzhang/blink-portrait-ix/archive/refs/heads/main.zip)目录执行上面的命令。完整下载约 1.23 GB，含缓存建议预留 2.5 GB。只想重剪时，运行 `python get_project.py --edit-only` 可跳过人物模型和成片。也可以[手动下载](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0)，将以下 10 个 ZIP 解压到同一个目录。成片可单独下载到 `Retinol-X/delivery`。
+For a smaller **761 MB** edit without the portrait model or viewer, use `python get_project.py --edit-only`. The [release notes][release] also include manual download instructions.
 
-| Archive | Contents |
-| --- | --- |
-| [BLINK_Project.zip](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_Project.zip) | 虹膜微距场景、配乐分轨、脚本及剪辑清单 · Iris, audio and edit |
-| [BLINK_Portrait.zip](https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.0.0/BLINK_Portrait.zip) | 第九版人物模型和打包贴图 · Portrait IX with packed textures |
-| [Frame archives 01–08](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0) | 每包 36 帧无损 PNG · 288 frames in eight ZIPs |
+## How the shot works
 
-## Rebuild the film
-
-[Shot list](Retinol-X/prompts/direction.md) · [Timeline](Retinol-X/project.json) · [Rendering guide / 重渲说明](Retinol-X/README.md) · [Release files](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0)
-
-| Time | Shot | Source |
+| Film time | On screen | In the project |
 | --- | --- | --- |
-| 0–1.5 s | Catchlight and first blink | [Camera and lighting](Retinol-X/src/scene.py) |
-| 1.5–4.5 s | Clay to gold surface grid | [Material sweep](Retinol-X/src/scene.py) |
-| 4.5–6 s | Sculpted iris fibers | [Stroma generator](Retinol-X/src/stroma.py) |
-| 6–9 s | Lashes, second blink and pullback | [Optical finish](Retinol-X/src/grade.py) |
-| 9–12 s | Full portrait and credit | [Edit](Retinol-X/src/cut.py) · [Original score](Retinol-X/audio/score.py) |
+| 0–1.5 s | The catchlight disappears behind the lid. | [Lid motion](Retinol-CG9/src/lid_motion.py) · [Inner corner](Retinol-CG9/src/canthus.py) |
+| 1.5–4.5 s | The same blink opens in clay. Gold lines sweep across the surface. | [Camera and shader](Retinol-X/src/scene.py) |
+| 4.5–6 s | Light moves across a separately modelled field of iris fibres. | [Iris geometry](Retinol-X/src/stroma.py) |
+| 6–9 s | The camera passes the lashes and pulls back on the second blink. | [Optical finish](Retinol-X/src/grade.py) |
+| 9–12 s | Both eyes settle into the final portrait. | [Edit](Retinol-X/src/cut.py) · [Score](Retinol-X/audio/score.py) |
 
-The repository contains the production scripts. The [release](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0) carries the two Blender scenes, audio stems, all 288 rendered frames and both films. The grid is an animated shader built from the surface coordinates. The iris insert is a separate fiber model. Selected skin shots use motion-compensated denoising inside Blender Python.
+The face, lashes and skin are modelled and shaded in Blender. Real eyes informed the design. No photographic face textures or AI-generated images appear in the film. The gold lines are a surface shader. Shape keys approximate the tear line’s movement.
 
-仓库内可直接浏览拍摄、建模、合成、剪辑和声音脚本。要修改画面或重新剪辑，请从 Release 获取工程素材。第九版目录只含本片用到的原模型和渲染脚本。
+[Portrait rig & references](Retinol-CG9/README.md) · [Re-cut & render guide](Retinol-X/README.md) · [Shot sheet](Retinol-X/reviews/timeline.jpg) · [Cover](media/BLINK_cover.jpg) · [Original IX release](https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.0.0)
+
+[film]: https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/BLINK_IX_2_X.mp4
+[clean]: https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/BLINK_IX_2_clean.mp4
+[portrait]: https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/Portrait_IX_2.blend
+[macro]: https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/Canthus_IX_2.mp4
+[still]: https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/Portrait_IX_2_UHD.png
+[compare]: https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/Blink_IX_1_vs_IX_2.mp4
+[review]: https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/BLINK_Review.zip
+[kit]: https://github.com/kizzhang/blink-portrait-ix/releases/download/v1.2.0/BLINK_Project.zip
+[release]: https://github.com/kizzhang/blink-portrait-ix/releases/tag/v1.2.0
+[source]: https://github.com/kizzhang/blink-portrait-ix/archive/refs/tags/v1.2.0.zip

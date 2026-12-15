@@ -3,6 +3,7 @@ import bpy as b,sys,os,numpy as np,math
 from pathlib import Path
 from mathutils import Vector,Euler
 root=Path(__file__).resolve().parent.parent;os.chdir(root)
+for folder in ('raw','edit','test','delivery'):(root/folder).mkdir(exist_ok=True)
 args=sys.argv[sys.argv.index('--')+1:]
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene;d=b.data
